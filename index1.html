@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>love @techoverflows</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Font Link for Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+   
+    <style>
+      /* @techoverflows */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-family: sans-serif;
+    background-color: rgb(1, 1, 1);
+    background-image: linear-gradient  (#ffe5e5);
+    color: white;
+    transition: background-color 500ms ease;
+  } /* header */
+  header {
+    position: absolute;
+    z-index: 999;
+    text-align: center;
+    top: 0rem;
+    text-decoration: aquamarine;
+    padding: 1rem;
+    background: inherit;
+  }
+  .container {
+    position: relative;
+    width: min(400px, 100%);
+  }
+  ul {
+    list-style: none;
+    width: 100%;
+    height: 80%;
+    position: relative;
+    perspective: 900px;
+    transform-style: preserve-3d;
+  }
+  ul > li {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 1.2rem);
+    --rotateX: calc(
+      1deg * var(--rotateDegrees) * calc(var(--day_idx) - var(--currentDay))
+    );
+    transform: rotateX(var(--rotateX)) translateZ(190px) translateX(-50%)
+      scale(var(--scale, 1));
+    --hue: calc(var(--rotateDegrees) * var(--day_idx));
+    background-color: hsl(var(--hue), 50%, var(--lightness, 50%));
+    width: 115%;
+    color: white;
+    display: grid;
+    grid-template-columns: 2.5rem auto;
+    height: 1.4rem;
+    transition: transform 900ms ease, background-color 900ms ease;
+  }
+  ul > li.active {
+    --lightness: 30%;
+    --scale: 1.1;
+  }
+  ul > li > * {
+    display: grid;
+    align-items: center;
+  }
+  li > time {
+    text-align: center;
+  }
+  li > span {
+    padding-inline-start: 0.5rem;
+    color: white;
+  } /* controls */
+  .controls {
+    position: absolute;
+    top: 50%;
+    left: 124%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .controls button {
+    width: 1.5rem;
+    aspect-ratio: 1;
+    font-size: 1.5rem;
+    color: rgb(106, 245, 25);
+    border: none;
+    background: pink;
+    display: flex;
+    place-items: center;
+  }
+  .controls button:hover,
+  .controls button:focus {
+    background: red;
+  }
+  .controls button:active {
+    transform: scale(1.1);
+  }
+  .border {
+    width: 96%;
+    height: 3em;
+    border: 1px solid white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .next-page-btn {
+    margin-top: 1.5rem; /* space below the spectrum */
+    display: flex;
+    justify-content: center;
+}
+
+.next-page-btn button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    background-color: rgb(255, 218, 192); /* same as arrow buttons */
+    color: rgb(216, 25, 245);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.next-page-btn button:hover {
+    background-color: red;
+    transform: scale(1.05);
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Cute Toy 💖 — Reasons I’m Crazy About You</h1>
+      </header>
+      <div class="container">
+        <ul></ul>
+        <div class="controls">
+          <button onclick="adjustDay(-1)">👆</button>
+          <button onclick="adjustDay(1)">👇</button>
+        </div>
+        
+      </div>
+       <div class="next-page-btn">
+      <button onclick="goToNextPage()">➡️ Lets Go </button>
+    </div>
+<audio id="loveSong" src="romantic-song.mp3" loop></audio>
+
+      
+</body>
+<script>
+  function goToNextPage() {
+  window.location.href = 'pic.html'; // replace with your target page
+}
+
+  const febHolidays = [
+  "You came into my life like peace after chaos💫",
+  "You became my reason to smile every single day💖",
+  "When everything felt broken, you made me whole again🥺",
+  "Your voice is my calm, your words my comfort💞",
+  "You’re not just my love — you’re my safe place💗",
+  "You made me believe in love, again and forever❤️",
+  "I don’t need perfection, because you are enough✨",
+  "You never left, even when life got messy🥹",
+  "You’re the only constant in my changing world🌍",
+  "You made my heart your permanent home🏡",
+  "You turn my ordinary moments into magic💫",
+  "When I fall apart, you hold me without words🤍",
+  "You’re my favorite hello and hardest goodbye🥺",
+  "You’ve seen me at my worst and still loved me hard💘",
+  "You don’t just love me — you understand me deeply🫶",
+  "Every fight, every tear, only made us stronger❤️‍🔥",
+  "Even distance couldn’t steal our connection🌙",
+  "You are the peace I searched for all my life💖",
+  "When people tried to break us, we held tighter🤞",
+  "We may not get married, but our souls already did💍",
+  "I see my whole world when I see you🌎",
+  "You’re the story I’ll never stop telling💌",
+  "You make me feel loved without even saying a word💫",
+  "You became my prayer that finally came true🙏",
+  "My favorite place is still your heart❤️",
+  "You love me in silence, in chaos, in everything🌸",
+  "You’re my best decision, my peace, my destiny💞",
+  "When I dream of forever, I see you first🌅",
+  "Even on my dark days, you are my light✨",
+  "You never gave up on me — and that means everything🤍",
+  "Your love feels like home no matter where I go🏡",
+  "You made my heart learn what forever means💓",
+  "Even miles apart, your love stays beside me💫",
+  "You’re the reason I still believe in soulmates💍",
+  "No filter, no fake — just raw love between us💗",
+  "You made my broken pieces fit perfectly again🧩",
+  "Two years later, and I still fall for you daily💖",
+  "Maybe we won’t marry — but our story is endless💞",
+  "You’re not just someone I love — you’re my entire reason❤️",
+    "Even after two years, my heart beats only for you 💓",
+  "You’re my joy, my peace, my forever 💞",
+  "No one could ever replace you in my life 🌹",
+  "With you, every moment feels magical ✨",
+  "I’ll love you endlessly, my everything 💖"
+];
+window.addEventListener("load", () => {
+    const song = document.getElementById("loveSong");
+    // Try to play
+    song.play().catch(() => {
+        // Autoplay blocked, so we can show a message or wait for user click
+        console.log("Autoplay blocked, click play button to start music.");
+    });
+});
+
+
+const ulEl = document.querySelector("ul");
+const d = new Date();
+let daynumber = d.getMonth() == 1 ? d.getDate() - 1 : 0;
+let activeIndex = daynumber;
+const rotate = -360 / febHolidays.length;
+init();
+function init() {
+  febHolidays.forEach((holiday, idx) => {
+    const liEl = document.createElement("li");
+    liEl.style.setProperty("--day_idx", idx);
+    liEl.innerHTML = `<time datetime="2022-02-${idx + 1}">${idx + 1
+      }</time><span>${holiday}</span>`;
+    ulEl.append(liEl);
+  });
+  ulEl.style.setProperty("--rotateDegrees", rotate);
+  adjustDay(0);
+}
+function adjustDay(nr) {
+  daynumber += nr;
+  ulEl.style.setProperty("--currentDay", daynumber);
+  const activeEl = document.querySelector("li.active");
+  if (activeEl) activeEl.classList.remove("active");
+  activeIndex = (activeIndex + nr + febHolidays.length) % febHolidays.length;
+  const newActiveEl = document.querySelector(
+    `li:nth-child(${activeIndex + 1})`
+  );
+  document.body.style.backgroundColor = window.getComputedStyle(
+    newActiveEl
+  ).backgroundColor;
+  newActiveEl.classList.add("active");
+}
+window.addEventListener("keydown", (e) => {
+  switch (e.key) {
+    case "ArrowUp":
+      adjustDay(-1);
+      break;
+    case "ArrowDown":
+      adjustDay(1);
+      break;
+    default:
+      return;
+  }
+});
+
+</script>
+</html>
